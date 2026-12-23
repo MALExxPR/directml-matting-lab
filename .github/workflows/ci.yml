@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package with test extras
+        run: pip install -e ".[test]"
+      - name: Run unit tests
+        run: pytest -q
+      - name: Dry-run Codex review prompt builder
+        run: |
+          python scripts/codex_pr_review.py --base HEAD~0 --head HEAD --dry-run || python scripts/codex_pr_review.py --diff-file tests/test_gate.py --dry-run

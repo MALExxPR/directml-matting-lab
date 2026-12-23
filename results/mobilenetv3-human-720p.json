@@ -1,0 +1,244 @@
+{
+  "benchmark": "rvm-quality-gated",
+  "input_source": "local-frames",
+  "reference": {
+    "provider": "CPUExecutionProvider",
+    "downsample_ratio": 0.4,
+    "threads": 2,
+    "timing": {
+      "frames": 24,
+      "width": 1280,
+      "height": 720,
+      "downsample_ratio": 0.4,
+      "inference_s": 3.4636,
+      "s_per_frame": 0.14432,
+      "fps": 6.93,
+      "warmup_s": 0.5476,
+      "peak_vram_mib": 4558.0,
+      "process_rss_mib_end": 515.6,
+      "process_rss_delta_mib": 181.1
+    }
+  },
+  "thresholds": {
+    "max_mae_vs_ref_255": 2.0,
+    "max_boundary_mae_255": 16.0,
+    "max_excess_flicker_255": 1.5,
+    "min_foreground_iou": 0.9,
+    "min_frame_fg_recall": 0.9,
+    "max_peak_vram_mib": null
+  },
+  "best_config": {
+    "label": "dml-r0.35-t2",
+    "provider": "DmlExecutionProvider",
+    "downsample_ratio": 0.35,
+    "threads": 2,
+    "timing": {
+      "frames": 24,
+      "width": 1280,
+      "height": 720,
+      "downsample_ratio": 0.35,
+      "inference_s": 0.6272,
+      "s_per_frame": 0.02613,
+      "fps": 38.26,
+      "warmup_s": 0.6274,
+      "peak_vram_mib": 4778.0,
+      "process_rss_mib_end": 782.7,
+      "process_rss_delta_mib": 304.6
+    },
+    "speedup_vs_baseline": 5.523
+  },
+  "candidates": [
+    {
+      "label": "cpu-baseline",
+      "provider": "CPUExecutionProvider",
+      "downsample_ratio": 0.4,
+      "threads": 2,
+      "timing": {
+        "frames": 24,
+        "width": 1280,
+        "height": 720,
+        "downsample_ratio": 0.4,
+        "inference_s": 3.4636,
+        "s_per_frame": 0.14432,
+        "fps": 6.93,
+        "warmup_s": 0.5476,
+        "peak_vram_mib": 4558.0,
+        "process_rss_mib_end": 515.6,
+        "process_rss_delta_mib": 181.1
+      },
+      "thresholds": {
+        "max_mae_vs_ref_255": 2.0,
+        "max_boundary_mae_255": 16.0,
+        "max_excess_flicker_255": 1.5,
+        "min_foreground_iou": 0.9,
+        "min_frame_fg_recall": 0.9,
+        "max_peak_vram_mib": null
+      },
+      "quality": {
+        "mae_vs_ref_255": 0.0,
+        "boundary_mae_255": 0.0,
+        "excess_flicker_255": 0.0,
+        "foreground_iou": 1.0,
+        "min_frame_fg_recall": 1.0,
+        "foreground_present": true
+      },
+      "passed": true,
+      "failures": [],
+      "speedup_vs_baseline": 1.0
+    },
+    {
+      "label": "dml-r0.35-t2",
+      "provider": "DmlExecutionProvider",
+      "downsample_ratio": 0.35,
+      "threads": 2,
+      "timing": {
+        "frames": 24,
+        "width": 1280,
+        "height": 720,
+        "downsample_ratio": 0.35,
+        "inference_s": 0.6272,
+        "s_per_frame": 0.02613,
+        "fps": 38.26,
+        "warmup_s": 0.6274,
+        "peak_vram_mib": 4778.0,
+        "process_rss_mib_end": 782.7,
+        "process_rss_delta_mib": 304.6
+      },
+      "thresholds": {
+        "max_mae_vs_ref_255": 2.0,
+        "max_boundary_mae_255": 16.0,
+        "max_excess_flicker_255": 1.5,
+        "min_foreground_iou": 0.9,
+        "min_frame_fg_recall": 0.9,
+        "max_peak_vram_mib": null
+      },
+      "quality": {
+        "mae_vs_ref_255": 1.2099,
+        "boundary_mae_255": 15.8164,
+        "excess_flicker_255": 1.0996,
+        "foreground_iou": 0.987,
+        "min_frame_fg_recall": 0.9853,
+        "foreground_present": true
+      },
+      "passed": true,
+      "failures": [],
+      "speedup_vs_baseline": 5.523
+    },
+    {
+      "label": "dml-r0.40-t2",
+      "provider": "DmlExecutionProvider",
+      "downsample_ratio": 0.4,
+      "threads": 2,
+      "timing": {
+        "frames": 24,
+        "width": 1280,
+        "height": 720,
+        "downsample_ratio": 0.4,
+        "inference_s": 1.0992,
+        "s_per_frame": 0.0458,
+        "fps": 21.83,
+        "warmup_s": 0.6898,
+        "peak_vram_mib": 4997.0,
+        "process_rss_mib_end": 939.5,
+        "process_rss_delta_mib": 199.1
+      },
+      "thresholds": {
+        "max_mae_vs_ref_255": 2.0,
+        "max_boundary_mae_255": 16.0,
+        "max_excess_flicker_255": 1.5,
+        "min_foreground_iou": 0.9,
+        "min_frame_fg_recall": 0.9,
+        "max_peak_vram_mib": null
+      },
+      "quality": {
+        "mae_vs_ref_255": 0.0,
+        "boundary_mae_255": 0.0002,
+        "excess_flicker_255": 0.0,
+        "foreground_iou": 1.0,
+        "min_frame_fg_recall": 1.0,
+        "foreground_present": true
+      },
+      "passed": true,
+      "failures": [],
+      "speedup_vs_baseline": 3.151
+    },
+    {
+      "label": "dml-r0.45-t2",
+      "provider": "DmlExecutionProvider",
+      "downsample_ratio": 0.45,
+      "threads": 2,
+      "timing": {
+        "frames": 24,
+        "width": 1280,
+        "height": 720,
+        "downsample_ratio": 0.45,
+        "inference_s": 0.7722,
+        "s_per_frame": 0.03218,
+        "fps": 31.08,
+        "warmup_s": 0.2178,
+        "peak_vram_mib": 4885.0,
+        "process_rss_mib_end": 944.1,
+        "process_rss_delta_mib": 116.3
+      },
+      "thresholds": {
+        "max_mae_vs_ref_255": 2.0,
+        "max_boundary_mae_255": 16.0,
+        "max_excess_flicker_255": 1.5,
+        "min_foreground_iou": 0.9,
+        "min_frame_fg_recall": 0.9,
+        "max_peak_vram_mib": null
+      },
+      "quality": {
+        "mae_vs_ref_255": 1.0465,
+        "boundary_mae_255": 14.4043,
+        "excess_flicker_255": 0.9204,
+        "foreground_iou": 0.9896,
+        "min_frame_fg_recall": 0.9841,
+        "foreground_present": true
+      },
+      "passed": true,
+      "failures": [],
+      "speedup_vs_baseline": 4.485
+    },
+    {
+      "label": "dml-r0.55-t2",
+      "provider": "DmlExecutionProvider",
+      "downsample_ratio": 0.55,
+      "threads": 2,
+      "timing": {
+        "frames": 24,
+        "width": 1280,
+        "height": 720,
+        "downsample_ratio": 0.55,
+        "inference_s": 0.7295,
+        "s_per_frame": 0.03039,
+        "fps": 32.9,
+        "warmup_s": 0.1705,
+        "peak_vram_mib": 5054.0,
+        "process_rss_mib_end": 944.1,
+        "process_rss_delta_mib": 107.8
+      },
+      "thresholds": {
+        "max_mae_vs_ref_255": 2.0,
+        "max_boundary_mae_255": 16.0,
+        "max_excess_flicker_255": 1.5,
+        "min_foreground_iou": 0.9,
+        "min_frame_fg_recall": 0.9,
+        "max_peak_vram_mib": null
+      },
+      "quality": {
+        "mae_vs_ref_255": 1.398,
+        "boundary_mae_255": 18.0852,
+        "excess_flicker_255": 1.2704,
+        "foreground_iou": 0.9863,
+        "min_frame_fg_recall": 0.9806,
+        "foreground_present": true
+      },
+      "passed": false,
+      "failures": [
+        "boundary_mae_255 18.085 > 16.0"
+      ],
+      "speedup_vs_baseline": 4.749
+    }
+  ]
+}

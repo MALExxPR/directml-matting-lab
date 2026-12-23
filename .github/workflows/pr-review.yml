@@ -1,0 +1,44 @@
+name: OpenAI PR review (opt-in)
+
+# Runs only on pull requests to main when the repository owner has configured the
+# OPENAI_API_KEY secret. Never runs on fork pull requests with secrets exposed.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check if OPENAI_API_KEY secret is available
+        id: keycheck
+        run: |
+          if [ -n "${{ secrets.OPENAI_API_KEY }}" ]; then
+            echo "present=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=0" >> "$GITHUB_OUTPUT"
+            echo "OPENAI_API_KEY is not configured; skipping external API call."
+          fi
+      - name: Generate advisory review
+        if: steps.keycheck.outputs.present == '1'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python scripts/codex_pr_review.py --base "origin/${{ github.base_ref }}" --head "${{ github.sha }}" --out review.md
+      - name: Upload review artifact
+        if: steps.keycheck.outputs.present == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: openai-pr-review
+          path: review.md
+          retention-days: 14
